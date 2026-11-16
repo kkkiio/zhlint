@@ -318,4 +318,20 @@ describe('markdown lint', () => {
       '- [`<KeepAlive>` API 参考](/api/built-in-components.html#keepalive)'
     )
   })
+  test('[md] gfm footnote reference', () => {
+    expect(
+      getOutput(
+        '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+      )
+    ).toBe(
+      '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+    )
+    expect(
+      getOutput(
+        '得到的网页结果很准确，比 marker 好 [^exclude-scan] 。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+      )
+    ).toBe(
+      '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+    )
+  })
 })

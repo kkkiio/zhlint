@@ -73,4 +73,14 @@ describe('parser with mdx', () => {
       '可以用 `structured-output`，也就是工具返回后不再请求 LLM。\n版本 1.5 和 node.js 都不该动。\n'
     )
   })
+
+  test('[mdx] gfm footnote reference has no space before it', () => {
+    expect(
+      getOutput(
+        '得到的网页结果很准确, 比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件, 可以解析。\n'
+      )
+    ).toBe(
+      '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件，可以解析。\n'
+    )
+  })
 })

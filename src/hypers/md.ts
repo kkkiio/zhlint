@@ -60,6 +60,7 @@ type InlineRawType =
   | Ast.Image
   | Ast.ImageReference
   | Ast.FootnoteDefinition
+  | Ast.FootnoteReference
   | Ast.Html
 const inlineRawTypes: string[] = [
   'inlineCode',
@@ -67,6 +68,7 @@ const inlineRawTypes: string[] = [
   'image',
   'imageReference',
   'footnoteDefinition',
+  'footnoteReference',
   'html'
 ]
 // Marks related
