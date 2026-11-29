@@ -335,3 +335,22 @@ describe('markdown lint', () => {
     )
   })
 })
+
+describe('parser error positions', () => {
+  test('[md] quotation errors report file-absolute indexes', () => {
+    // reversed quotation marks in the second paragraph:
+    // a stray ” without an opening “, then a “ that never closes
+    const text = '第一段没有问题。\n\n说：”给我配一张图“，写上。\n'
+    const output = run(text, options)
+    const messages = output.validations
+      .filter((v) => v.message.startsWith('引号未'))
+      .map((v) => ({
+        index: v.index,
+        message: v.message
+      }))
+    expect(messages).toEqual([
+      { index: text.indexOf('”'), message: '引号未匹配' },
+      { index: text.indexOf('“'), message: '引号未闭合' }
+    ])
+  })
+})
